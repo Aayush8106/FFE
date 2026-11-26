@@ -1,18 +1,35 @@
+
 import express from 'express';
 import type { Express } from 'express';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import routes from './routes/index.js';
 
 dotenv.config();
 
-const app : Express = express();
+const app: Express = express();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 app.use(express.json());
 
-app.use('/', routes);
+// React compiled frontend
+const frontendPath = path.resolve(__dirname, '../../frontend/dist');
 
-const PORT : number = Number(process.env.PORT) || 3000;
+app.use(express.static(frontendPath));
+
+// API routes
+app.use('/api', routes);
+
+// React fallback
+app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
+const PORT: number = Number(process.env.PORT) || 3000;
 
 app.listen(PORT, () => {
-    console.log(`MVC Server is live at Port: ${PORT}`);
+    console.log(`FreeFlowEdge Server is live at Port: ${PORT}`);
 });
