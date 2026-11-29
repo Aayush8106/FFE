@@ -1,5 +1,5 @@
 import "./Navbar.css";
-import logo from "../../../assets/Logo2.png";
+import logo from "../../../assets/Logo.png";
 import { CircleUserRound, Menu } from "lucide-react";
 import { authenticatedNBL , unauthenticatedNBL } from "../../../data/NavbarData/NavbarLinks";
 

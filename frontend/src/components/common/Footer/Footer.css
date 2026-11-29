@@ -24,21 +24,20 @@
 }
 
 .footer-logo img {
-  width: 45px;
-  height: 45px;
+  width: 250px;
+  height: auto;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.footer-logo h5 {
-  margin: 0;
-}
-
 .footer-brand p {
   margin-top: 12px;
-  max-width: 250px;
+  max-width: 280px;
   color: #666;
   line-height: 1.6;
+}
+.footer-logo h5 {
+  margin: 0;
 }
 
 .footer-links {
@@ -91,6 +90,7 @@
 @media (max-width: 991.98px) {
   .footer-content {
     grid-template-columns: repeat(2, 1fr);
+    gap: 35px 25px;
   }
 
   .footer-brand {
@@ -99,9 +99,21 @@
 }
 
 @media (max-width: 575.98px) {
+  .footer-container {
+    padding: 35px 0 20px;
+  }
+
   .footer-content {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px 15px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo img {
+    width: 250px;
   }
 
   .footer-bottom {

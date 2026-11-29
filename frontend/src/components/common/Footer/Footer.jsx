@@ -1,5 +1,5 @@
 import "./Footer.css";
-import logo from "../../../assets/Logo1.png";
+import logo from "../../../assets/Logo5.png";
 import { Mail } from "lucide-react";
 
 function Footer() {
@@ -10,10 +10,13 @@ function Footer() {
 
           <div className="footer-brand">
             <div className="footer-logo">
-              <img src={logo} alt="Logo" />
-              <h5>Logo</h5>
+              <img src={logo} alt="FreeFlow CDN" />
             </div>
-            <p>Your media hosting platform. Upload, store and share your media with ease.</p>
+
+            <p>
+              Your media hosting platform.
+              Upload, store and share your media with ease.
+            </p>
           </div>
 
           <div className="footer-links">
