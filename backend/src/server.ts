@@ -1,4 +1,3 @@
-
 import express from 'express';
 import type { Express } from 'express';
 import dotenv from 'dotenv';

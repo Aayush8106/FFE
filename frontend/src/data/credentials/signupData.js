@@ -6,9 +6,9 @@ export const signupData = {
     {
       id: 1,
       name: "name",
-      label: "Full Name",
+      label: "Name",
       type: "text",
-      placeholder: "Enter your full name",
+      placeholder: "Enter your name",
     },
     {
       id: 2,
@@ -23,6 +23,7 @@ export const signupData = {
       label: "Password",
       type: "password",
       placeholder: "Create a password",
+      showToggle: true
     },
     {
       id: 4,
@@ -30,6 +31,15 @@ export const signupData = {
       label: "Confirm Password",
       type: "password",
       placeholder: "Confirm your password",
+      showToggle: true
+    },{
+      id: 5,
+      name: "phone",
+      label: "Phone Number",
+      type: "tel",
+      maxLength: 10,
+      inputMode: "numeric",
+      placeholder: "Enter your phone number",
     },
   ],
 
