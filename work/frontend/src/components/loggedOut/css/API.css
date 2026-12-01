@@ -1,0 +1,177 @@
+
+.api-page {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Hero */
+.api-hero {
+  padding: 65px 7%;
+  text-align: center;
+  background: #f8f9fa;
+}
+
+.api-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-bottom: 18px;
+  border-radius: 30px;
+  background: #fce8ea;
+  color: #dc3545;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.api-hero h1 {
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 15px;
+}
+
+.api-hero p {
+  color: #6c757d;
+  font-size: 17px;
+}
+
+/* Documentation Layout */
+.api-documentation {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 45px;
+  padding: 55px 7%;
+  align-items: start;
+}
+
+/* Sidebar */
+.api-sidebar {
+  position: sticky;
+  top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.api-sidebar h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.api-sidebar a {
+  padding: 10px 12px;
+  color: #6c757d;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+.api-sidebar a:hover {
+  color: #dc3545;
+  background: #fce8ea;
+}
+
+/* Main Content */
+.api-content {
+  min-width: 0;
+}
+
+.api-section {
+  padding-bottom: 45px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #e9ecef;
+  scroll-margin-top: 30px;
+}
+
+.api-section h2 {
+  font-size: 27px;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 12px;
+}
+
+.api-section p,
+.api-section li {
+  color: #6c757d;
+  line-height: 1.8;
+}
+
+.api-section h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 25px 0 12px;
+}
+
+/* Endpoint */
+.api-endpoint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-top: 20px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.api-method {
+  padding: 5px 10px;
+  color: #198754;
+  background: #d1e7dd;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Code Blocks */
+.api-section pre {
+  padding: 20px;
+  background: #212529;
+  color: #f8f9fa;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.api-section pre code {
+  color: inherit;
+  white-space: pre;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .api-documentation {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 35px 5%;
+  }
+
+  .api-sidebar {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .api-sidebar h3 {
+    width: 100%;
+  }
+
+  .api-sidebar a {
+    background: #f8f9fa;
+    font-size: 14px;
+  }
+
+  .api-hero {
+    padding: 50px 5%;
+  }
+
+  .api-section h2 {
+    font-size: 23px;
+  }
+}

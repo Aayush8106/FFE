@@ -10,6 +10,7 @@ import Dashboard from './components/loggedIn/Dashboard';
 import MyMedia from './components/loggedIn/MyMedia';
 import Login from './components/credentials/Login';
 import Signup from './components/credentials/Signup';
+import OtpVerification from './components/credentials/OtpVerification';
 
 function App() {
 
@@ -42,7 +43,8 @@ function App() {
           <div className="auth-modal">
 
             {authModal === 'Login' && <Login setAuthModal={setAuthModal} setIsLoggedIn={setIsLoggedIn} onClose={() => setAuthModal(null)} />}
-            {authModal === 'Signup' && <Signup onClose={() => setAuthModal(null)} />}
+            {authModal === 'Signup' && <Signup setAuthModal={setAuthModal} onClose={() => setAuthModal(null)} />}
+            {authModal === 'OTP' && <OtpVerification setAuthModal={setAuthModal} onClose={() => setAuthModal(null)} />}
           </div>
         </div>
       )}

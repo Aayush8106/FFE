@@ -4,7 +4,6 @@ import { CircleUserRound, Menu } from "lucide-react";
 import { authenticatedNBL , unauthenticatedNBL } from "../../../data/NavbarData/NavbarLinks";
 
 function GetINBtns({setAuthModal}){
-  console.log(setAuthModal);
   return(
     <div className="auth-buttons">
       <button className="signup-btn" onClick={()=>setAuthModal("Signup")}>SignUp</button>

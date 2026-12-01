@@ -14,8 +14,9 @@ export const loginData = {
       id: 2,
       name: "password",
       label: "Password",
-      type: "text",
+      type: "password",
       placeholder: "Enter your password",
+      showToggle: true
     },
   ],
 

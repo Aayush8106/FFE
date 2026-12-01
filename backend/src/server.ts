@@ -4,10 +4,12 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import routes from './routes/index.js';
+import './config/database.js';
 
 dotenv.config();
 
 const app: Express = express();
+const mailServiceKey = process.env.MAIL_SERVICE_KEY;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

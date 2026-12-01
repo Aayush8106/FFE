@@ -32,15 +32,7 @@ export const signupData = {
       type: "password",
       placeholder: "Confirm your password",
       showToggle: true
-    },{
-      id: 5,
-      name: "phone",
-      label: "Phone Number",
-      type: "tel",
-      maxLength: 10,
-      inputMode: "numeric",
-      placeholder: "Enter your phone number",
-    },
+    }
   ],
 
   submitButton: "Create Account",

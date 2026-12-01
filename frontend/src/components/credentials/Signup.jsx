@@ -3,13 +3,23 @@ import { X } from 'lucide-react';
 import './css/Signup.css';
 import { useState } from 'react';
 
-function Signup({ onClose }) {
+async function getOtp(email) {
+  const response = await fetch("/api/getOtp", {
+  method: "POST",
+  headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email })
+    });
+  return response;
+}
+
+function Signup({ onClose , setAuthModal }) {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const[errors , setErrors] = useState({});
   const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
-  const phoneRegex = /^[6-9]\d{9}$/;
   const validateForm = (data)=>{
     const newErrors = {};
 
@@ -21,10 +31,6 @@ function Signup({ onClose }) {
       newErrors.email = "Only Gmail addresses are allowed";
     }
 
-    if (!phoneRegex.test(data.phone)) {
-      newErrors.phone = "Invalid phone number";
-    }
-
     if (data.password.length < 8) {
       newErrors.password = "Minimum 8 characters required";
     }
@@ -33,23 +39,27 @@ function Signup({ onClose }) {
       newErrors.confirmPassword = "Passwords do not match";
     }
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length===0;
+      setErrors(newErrors);
+      return Object.keys(newErrors).length === 0;
   }
 
-  const handleSubmit = (e)=>{
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    e.preventDefault();
-    const formdata = new FormData(e.target);
-    const data = Object.fromEntries(formdata.entries());
-    const isValid = validateForm(data);
+  console.log('submit clicked.');
 
-    if(isValid){
-      console.log('Form is Valid. \n' + data);
-    }
+  const formData = new FormData(e.target);
+  const data = Object.fromEntries(formData.entries());
+  const isValid = validateForm(data);
 
+  if (!isValid) return;
+
+  const response = await getOtp(data.email);
+
+  if (response.ok) {
+    setAuthModal("OTP");
   }
-
+};
   return (
     <div className="signup-modal-content">
       <button className="auth-close-btn" onClick={onClose}>
@@ -116,7 +126,7 @@ function Signup({ onClose }) {
       </form>
 
       <div className="signup-footer">
-        {signupData.footerText} <a href="#">{signupData.footerLink}</a>
+        {signupData.footerText} <a href="#" onClick={()=>setAuthModal('Login')}>{signupData.footerLink}</a>
       </div>
     </div>
   );
