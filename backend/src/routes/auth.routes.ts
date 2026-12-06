@@ -1,10 +1,11 @@
 import { Router } from 'express';
-import { homeController, otpSenderAPI } from '../controllers/index.js';
+import { homeController, sendOtp , verifyOtp } from '../controllers/auth.controller.js';
 import type { Router as ExpressRouter } from 'express';
 
 const router : ExpressRouter = Router();
 
 router.get('/', homeController);
-router.post("/getOtp", otpSenderAPI);
+router.post("/send-otp", sendOtp);
+router.post('/verify-otp', verifyOtp);
 
 export default router;

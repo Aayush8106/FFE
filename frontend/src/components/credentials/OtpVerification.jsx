@@ -7,6 +7,8 @@ const RESEND_SECONDS = 60;
 function OtpVerification({ onSubmit, onResend , setAuthModal}) {
   const [otp, setOtp] = useState(Array(OTP_LENGTH).fill(''));
   const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [verificationError, setVerificationError] = useState('');
   const inputRefs = useRef([]);
 
   useEffect(() => {
@@ -56,13 +58,24 @@ function OtpVerification({ onSubmit, onResend , setAuthModal}) {
     inputRefs.current[Math.min(pastedOtp.length, OTP_LENGTH) - 1]?.focus();
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async(event) => {
     event.preventDefault();
+    setVerificationError('');
 
     const enteredOtp = otp.join('');
     if (enteredOtp.length !== OTP_LENGTH) return;
 
-    onSubmit?.(enteredOtp);
+    setIsVerifying(true);
+    try{
+        await onSubmit?.(enteredOtp);
+      }catch(error){
+        setVerificationError(
+          error.response?.data?.message || 'OTP verification failed'
+        );
+      }finally{
+        setIsVerifying(false);
+      } 
+    
   };
 
   const handleResend = () => {
@@ -103,12 +116,14 @@ function OtpVerification({ onSubmit, onResend , setAuthModal}) {
           ))}
         </div>
 
+        {verificationError && <p className='otp-error-message'>{verificationError}</p>}
+        
         <button
           type="submit"
           className="otp-submit-btn"
-          disabled={!isOtpComplete}
+          disabled={!isOtpComplete || isVerifying}
         >
-          Verify OTP
+          { isVerifying ? <span className="otp-spinner"></span> : 'Verify OTP'}
         </button>
 
         <button type="button" className="otp-back-btn" onClick={()=>setAuthModal('Signup')}>

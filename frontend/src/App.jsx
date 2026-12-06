@@ -11,12 +11,22 @@ import MyMedia from './components/loggedIn/MyMedia';
 import Login from './components/credentials/Login';
 import Signup from './components/credentials/Signup';
 import OtpVerification from './components/credentials/OtpVerification';
+import { verifyOtp  } from './services/authApi';
 
 function App() {
 
   const[isLoggedIn , setIsLoggedIn] = useState(false);
   const[activeLink , setActiveLink] = useState('');
   const[authModal , setAuthModal] = useState(null);
+  const[pendingSignupData, setPendingSignupData] = useState(null);
+
+  const handleOtpSubmit = async (enteredOtp) => {
+    const result = await verifyOtp(pendingSignupData , enteredOtp);
+    if(result){
+      setAuthModal(null);
+      setPendingSignupData(null);
+    }
+  }
 
   const pages = {
     Home : <Home/>,
@@ -43,8 +53,8 @@ function App() {
           <div className="auth-modal">
 
             {authModal === 'Login' && <Login setAuthModal={setAuthModal} setIsLoggedIn={setIsLoggedIn} onClose={() => setAuthModal(null)} />}
-            {authModal === 'Signup' && <Signup setAuthModal={setAuthModal} onClose={() => setAuthModal(null)} />}
-            {authModal === 'OTP' && <OtpVerification setAuthModal={setAuthModal} onClose={() => setAuthModal(null)} />}
+            {authModal === 'Signup' && <Signup setAuthModal={setAuthModal} setPendingSignupData={setPendingSignupData}  onClose={() => setAuthModal(null)} />}
+            {authModal === 'OTP' && <OtpVerification setAuthModal={setAuthModal} onSubmit={handleOtpSubmit} onClose={() => setAuthModal(null)} />}
           </div>
         </div>
       )}

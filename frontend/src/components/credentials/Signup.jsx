@@ -2,23 +2,14 @@ import { signupData } from '../../data/credentials/signupData';
 import { X } from 'lucide-react';
 import './css/Signup.css';
 import { useState } from 'react';
+import { sendOtp } from '../../services/authApi';
 
-async function getOtp(email) {
-  const response = await fetch("/api/getOtp", {
-  method: "POST",
-  headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ email })
-    });
-  return response;
-}
-
-function Signup({ onClose , setAuthModal }) {
+function Signup({ onClose , setAuthModal , setPendingSignupData }) {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const[errors , setErrors] = useState({});
+  const [errors , setErrors] = useState({});
+  const [isSubmitting , setIsSubmitting] = useState(false);
   const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
   const validateForm = (data)=>{
     const newErrors = {};
@@ -53,12 +44,22 @@ const handleSubmit = async (e) => {
   const isValid = validateForm(data);
 
   if (!isValid) return;
+  setIsSubmitting(true);
+  try{
+      const response = await sendOtp(data.email);
 
-  const response = await getOtp(data.email);
-
-  if (response.ok) {
-    setAuthModal("OTP");
+      if (response.success) {
+      setPendingSignupData({name : data.name , email : data.email , password : data.password});
+      setAuthModal("OTP");}
+  }catch(error){
+      const message = error.response?.data?.message || "Coud not send OTP.";
+      setErrors((prev) =>({
+        ...prev , email : message
+      }));
+  }finally{
+    setIsSubmitting(false);
   }
+
 };
   return (
     <div className="signup-modal-content">
@@ -120,8 +121,8 @@ const handleSubmit = async (e) => {
           </div>
         ))}
 
-        <button type="submit" className="signup-submit-btn">
-          {signupData.submitButton}
+        <button type="submit" disabled={isSubmitting} className="signup-submit-btn">
+          { isSubmitting ? <span className="signup-spinner"></span> : signupData.submitButton}
         </button>
       </form>
 
