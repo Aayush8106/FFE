@@ -12,7 +12,7 @@ function GetINBtns({setAuthModal}){
   )
 }
 
-function Navbar({isLoggedIn , activeLink , setActiveLink , authModal , setAuthModal}) {
+function Navbar({isLoggedIn , activeLink , setActiveLink , currentUser , setAuthModal}) {
 
 
   return (
@@ -62,7 +62,14 @@ function Navbar({isLoggedIn , activeLink , setActiveLink , authModal , setAuthMo
             </div>
           </div>
          
-         {isLoggedIn === false ? <GetINBtns setAuthModal={setAuthModal}/> : <CircleUserRound size={28} color="#dc3545" strokeWidth={1.8} />}
+         {isLoggedIn === false
+          ? <GetINBtns setAuthModal={setAuthModal} />
+          : (
+            <button type="button" className="navbar-user-avatar" onClick={() => setAuthModal('Profile')} aria-label="Open profile">
+              {currentUser?.name?.charAt(0).toUpperCase() || 'U'}
+            </button>
+          )
+        }
       
       </div>
     </nav>

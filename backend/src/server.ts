@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import routes from './routes/auth.routes.js';
 import './config/database.js';
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
@@ -14,6 +15,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 app.use(express.json());
+app.use(cookieParser());
 
 // React compiled frontend
 const frontendPath = path.resolve(__dirname, '../../frontend/dist');
@@ -31,5 +33,5 @@ app.get('/{*splat}', (req, res) => {
 const PORT: number = Number(process.env.PORT) || 3000;
 
 app.listen(PORT, () => {
-    console.log(`FreeFlowEdge Server is live at Port: ${PORT}`);
+    console.log(`FreeFlowCDN Server is live at Port: ${PORT}`);
 });

@@ -2,23 +2,40 @@ import { loginData } from '../../data/credentials/loginData.js';
 import { X } from 'lucide-react';
 import './css/Login.css';
 import { useState } from 'react';
+import { loginUser } from '../../services/authApi.js';
 
-function Login({ onClose , setIsLoggedIn , setAuthModal}) {
+function Login({ onClose , setIsLoggedIn , setAuthModal , setCurrentUser }) {
 
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState('');
   const [errors , setErrors] = useState({});
 
-  const getLogin = (e)=>{
+  const getLogin = async(e)=>{
     e.preventDefault();
 
     const formData = new FormData(e.target);
     const email = formData.get('email');
     const password = formData.get('password');
+    setLoginError('');
+    setIsLoggingIn(true);
 
-    if(email === 'admin' && password === 'admin'){
-      setIsLoggedIn(true);
-      setAuthModal(null);
-    }else{return};
+    try{
+      const result = await loginUser(email, password);
+
+      if(result.success){
+        setCurrentUser(result.user);
+        setIsLoggedIn(true);
+        setAuthModal(null);
+      }
+    }catch (error) {
+      setLoginError(
+        error.response?.data?.message || 'Login failed'
+      );
+      console.log(error.response?.data?.message || 'Login failed');
+    }finally {
+      setIsLoggingIn(false);
+    }
   }
 
   const validateForm = (data)=>{
@@ -85,8 +102,10 @@ function Login({ onClose , setIsLoggedIn , setAuthModal}) {
           <a href="#">{loginData.forgotPassword}</a>
         </div>
 
-        <button type="submit" className="login-submit-btn">
-          {loginData.submitButton}
+        {loginError && <p className="login-api-error">{loginError}</p>}
+
+        <button type="submit" className="login-submit-btn" disabled={isLoggingIn}>
+          {isLoggingIn ? <span className="login-spinner"></span> : loginData.submitButton}
         </button>
       </form>
 

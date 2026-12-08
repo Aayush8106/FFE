@@ -55,3 +55,86 @@
     border-radius: 14px;
   }
 }
+
+
+.auth-loading-screen {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  color: #e63246;
+  background: #ffffff;
+}
+
+.auth-loading-screen p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-loading-spinner {
+  width: 34px;
+  height: 34px;
+  border: 4px solid #ffdadd;
+  border-top-color: #e63246;
+  border-radius: 50%;
+  animation: auth-loading-spin 0.7s linear infinite;
+}
+
+@keyframes auth-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.profile-auth-modal {
+  width: calc(100% - 32px);
+  max-width: 760px;
+  max-height: calc(100vh - 40px);
+  padding: 0;
+  overflow-y: auto;
+}
+
+.profile-auth-modal .user-dashboard {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .auth-overlay {
+    padding: 12px;
+  }
+
+  .profile-auth-modal {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    border-radius: 16px;
+    overflow-y: auto;
+  }
+
+  .profile-auth-modal .user-dashboard {
+    width: 100%;
+    padding: 64px 18px 20px;
+  }
+
+  .profile-auth-modal .user-dashboard-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .profile-auth-modal .user-dashboard-logout {
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .profile-auth-modal .user-dashboard-details,
+  .profile-auth-modal .user-dashboard-summary {
+    grid-template-columns: 1fr;
+  }
+}
