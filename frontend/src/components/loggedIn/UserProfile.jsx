@@ -17,6 +17,20 @@ function formatBytes(bytes){
     return `${megabytes.toFixed(1)} MB`;
 }
 
+function formatCreatedDate(createdAt) {
+  if (!createdAt) return 'Not available';
+
+  const formattedValue = createdAt.includes('T')
+    ? createdAt
+    : `${createdAt.replace(' ', 'T')}Z`;
+
+  return new Date(formattedValue).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
 function UserDashboard({user, storageUsed = 0 , storageLimit = 1024 * 1024 * 1024 , imageCount = 0 , videoCount = 0 , onUpload, onManageFiles, onLogout , onClose}){
     const storagePercentage = storageLimit > 0 ? (Math.min((storageUsed / storageLimit) * 100 ,100)) : 0;
     return(
@@ -47,7 +61,7 @@ function UserDashboard({user, storageUsed = 0 , storageLimit = 1024 * 1024 * 102
 
                 <div>
                     <span>Account created</span>
-                    <strong>{user?.createdAt || 'Not available'}</strong>
+                    <strong>{formatCreatedDate(user?.createdAt)}</strong>
                 </div>
             </div>
             <div className="user-dashboard-storage">

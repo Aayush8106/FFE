@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { hashPassword , comparePassword } from '../services/auth.service.js';
 import { createUser , deleteUserById , findUserByEmail , findUserById } from '../models/user.model.js';
 import { createUserStorage , deleteUserStorage } from '../services/storage.service.js';
-import { createSession , getSessionUserId , deleteSession } from '../services/session.service.js';
+import { createSession , deleteSession } from '../services/session.service.js';
 
 const setSessionCookie = (res: Response, token: string): void => {
   res.cookie('ffc_session', token, {
@@ -139,25 +139,9 @@ export const login = async (req: Request, res: Response) => {
     });
 };
 
-export const getCurrentUser = (req: Request, res: Response) => {
-    const token = req.cookies?.ffc_session;
-    if (!token) {
-        return res.status(401).json({
-            success: false,
-            message: 'Not authenticated'
-        });
-    }
+export const getCurrentUser = (_req: Request, res: Response) => {
 
-    const userId = getSessionUserId(token);
-    if (!userId) {
-        res.clearCookie('ffc_session', { path: '/' });
-
-        return res.status(401).json({
-            success: false,
-            message: 'Session is invalid or expired'
-        });
-    }
-
+    const userId = res.locals.userId;
     const user = findUserById(userId);
     if (!user) {
         res.clearCookie('ffc_session', { path: '/' });

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import routes from './routes/auth.routes.js';
 import './config/database.js';
 import cookieParser from 'cookie-parser';
+import { deleteExpiredSessions } from './services/session.service.js';
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.get('/{*splat}', (req, res) => {
 
 const PORT: number = Number(process.env.PORT) || 3000;
 
+deleteExpiredSessions();
 app.listen(PORT, () => {
     console.log(`FreeFlowCDN Server is live at Port: ${PORT}`);
 });
