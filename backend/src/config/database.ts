@@ -38,4 +38,27 @@ db.exec(`
     )
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS media (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    original_name TEXT NOT NULL,
+    stored_name TEXT NOT NULL,
+    media_type TEXT NOT NULL CHECK (media_type IN ('image', 'video')),
+    mime_type TEXT NOT NULL,
+    size_bytes INTEGER NOT NULL CHECK (size_bytes >= 0),
+    created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE (user_id, stored_name)
+  );
+`);
+
+db.exec(`
+  CREATE INDEX IF NOT EXISTS idx_media_user_id
+  ON media(user_id);
+
+  CREATE INDEX IF NOT EXISTS idx_media_user_type_created
+  ON media(user_id, media_type, created_at DESC);
+`);
+
 export default db;

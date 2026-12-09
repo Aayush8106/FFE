@@ -15,8 +15,10 @@ function Login({ onClose , setIsLoggedIn , setAuthModal , setCurrentUser }) {
     e.preventDefault();
 
     const formData = new FormData(e.target);
-    const email = formData.get('email');
-    const password = formData.get('password');
+    const data = Object.fromEntries(formData.entries());
+    const isValid = validateForm(data);
+    if(!isValid) return;
+    const {email , password} = data;
     setLoginError('');
     setIsLoggingIn(true);
 
@@ -41,10 +43,16 @@ function Login({ onClose , setIsLoggedIn , setAuthModal , setCurrentUser }) {
   const validateForm = (data)=>{
     const newErrors = {};
 
-    if(!data.name.trim()){
-      newErrors.name = "Name is Required.";
+    if(!data.email.trim()){
+      newErrors.email = "Email is Required.";
     }
 
+    if(!data.password.trim()){
+      newErrors.password = "Password is Required.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length===0;
   }
 
   return (
@@ -95,10 +103,6 @@ function Login({ onClose , setIsLoggedIn , setAuthModal , setCurrentUser }) {
         ))}
 
         <div className="login-options">
-          <label>
-            <input type="checkbox" />
-            {loginData.rememberMe}
-          </label>
           <a href="#">{loginData.forgotPassword}</a>
         </div>
 
