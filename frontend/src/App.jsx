@@ -26,7 +26,9 @@ function App() {
 
   const handleOtpSubmit = async (enteredOtp) => {
     const result = await verifyOtp(pendingSignupData , enteredOtp);
-    if(result){
+    if(result.success){
+      setCurrentUser(result.user);
+      setIsLoggedIn(true);
       setAuthModal(null);
       setPendingSignupData(null);
     }

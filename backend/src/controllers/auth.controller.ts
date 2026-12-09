@@ -73,13 +73,23 @@ export const verifyOtp = async (req : Request , res : Response) => {
         createUser({id : userId , name , email , passwordHash});
         createUserStorage(userId , name);
         const session = createSession(userId);
+        const createdUser = findUserById(userId);
+        if(!createdUser) {
+            throw new Error('Created user could not be loaded :(');
+        }
         deleteStoredOtp(email);
 
         setSessionCookie(res, session.token);
 
         return res.status(201).json({
             success: true,
-            message: 'Account created successfully :)'
+            message: 'Account created successfully :)',
+            user: {
+                id: createdUser.id,
+                name: createdUser.name,
+                email: createdUser.email,
+                createdAt: createdUser.created_at
+            }
         });
 
     }catch(error){
