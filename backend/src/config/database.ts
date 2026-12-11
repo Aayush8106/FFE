@@ -1,9 +1,9 @@
 import Database from 'better-sqlite3';
 import fs from 'fs';
 
-const dbPath = 'F:/FFC/database/ffc.db';
+const dbPath = '/mnt/ffc/database/ffc.db';
 
-fs.mkdirSync('F:/FFC/database', { recursive: true });
+fs.mkdirSync('/mnt/ffc/database', { recursive: true });
 
 const db = new Database(dbPath);
 
@@ -59,6 +59,26 @@ db.exec(`
 
   CREATE INDEX IF NOT EXISTS idx_media_user_type_created
   ON media(user_id, media_type, created_at DESC);
+`);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS folders (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    parent_folder_id TEXT REFERENCES folders(id),
+    name TEXT NOT NULL,
+    created_at INTEGER NOT NULL DEFAULT (unixepoch())
+  );
+`);
+
+db.exec(`
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_folders_root_name
+    ON folders (user_id, name)
+    WHERE parent_folder_id IS NULL;
+
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_folders_nested_name
+    ON folders (user_id, parent_folder_id, name)
+    WHERE parent_folder_id IS NOT NULL;
 `);
 
 export default db;

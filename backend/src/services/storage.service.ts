@@ -1,28 +1,32 @@
 import { mkdirSync , rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-const USERS_STORAGE_PATH = 'F:/FFC/users';
+const USERS_STORAGE_PATH = '/mnt/ffc/users';
 
 const sanitizeFolderName = (username: string): string => {
   return username.trim().replace(/[<>:"/\\|?*]/g, '_');
 };
 
-export const createUserStorage = (userId : string , username : string) : string =>{
-    const safeUsername = sanitizeFolderName(username);
-    const folderName = `(${safeUsername}) ${userId}`;
-    const userFolderPath = join(USERS_STORAGE_PATH, folderName);
+const getUserFolderPath = (userId: string, username: string): string => {
+  const safeUsername = sanitizeFolderName(username);
+  return join(USERS_STORAGE_PATH, `(${safeUsername}) ${userId}`);
+};
 
-    mkdirSync(join(userFolderPath, 'images'), { recursive: true });
-    mkdirSync(join(userFolderPath, 'videos'), { recursive: true });
+export const getUserMediaPath = (userId: string, username: string): string => {
+  return join(getUserFolderPath(userId, username), 'media');
+};
+
+export const createUserStorage = (userId : string , username : string) : string =>{
+    const userFolderPath = getUserFolderPath(userId, username);
+
+    mkdirSync(join(userFolderPath, 'media'), { recursive: true });
 
     return userFolderPath;
 }
 
 export const deleteUserStorage = (userId : string , username : string) : void =>{  
 
-    const safeUsername = sanitizeFolderName(username);
-    const folderName = `(${safeUsername}) ${userId}`;
-    const userFolderPath = join(USERS_STORAGE_PATH, folderName);
+    const userFolderPath = getUserFolderPath(userId, username);
 
     rmSync(userFolderPath , {recursive : true , force : true});
 }

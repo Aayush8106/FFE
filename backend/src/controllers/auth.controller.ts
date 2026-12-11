@@ -39,7 +39,7 @@ export const sendOtp = async (req: Request, res: Response) => {
         return;
     }
 
-    const response = await fetch("https://otp-sender-reuseable.vercel.app/ffc/register" , {
+    const response = await fetch("https://otp-api-eta.vercel.app/ffc/register" , {
         method : "POST",
         headers :{
         "Content-Type": "application/json",

@@ -7,6 +7,7 @@ import routes from './routes/auth.routes.js';
 import './config/database.js';
 import cookieParser from 'cookie-parser';
 import { deleteExpiredSessions } from './services/session.service.js';
+import folderRoutes from './routes/folder.routes.js';
 
 dotenv.config();
 
@@ -25,6 +26,7 @@ app.use(express.static(frontendPath));
 
 // API routes
 app.use('/api', routes);
+app.use('/api/folders', folderRoutes);
 
 // React fallback
 app.get('/{*splat}', (req, res) => {

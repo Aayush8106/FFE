@@ -5,7 +5,13 @@ export const myMediaData = {
     description: "Manage all your uploaded images and videos in one place.",
   },
 
-  filters: ["All Files", "Images", "Videos"],
+  filters: ["Media"],
+  actionsBySection: {
+    Media: [
+      { id: 'add-folder', label: 'Add Folder' },
+      { id: 'upload-media', label: 'Upload Media' },
+    ],
+  },
 
   files: [
     {

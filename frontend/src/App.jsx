@@ -17,7 +17,7 @@ import { getCurrentUser , logoutUser } from './services/authApi';
 
 function App() {
 
-  const[isLoggedIn , setIsLoggedIn] = useState(false);
+  const[isLoggedIn , setIsLoggedIn] = useState(true);
   const[isAuthLoading, setIsAuthLoading] = useState(true);
   const[currentUser, setCurrentUser] = useState(null);
   const[activeLink , setActiveLink] = useState('');
